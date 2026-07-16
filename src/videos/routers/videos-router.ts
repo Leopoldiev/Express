@@ -46,7 +46,7 @@ videosRouter.post('/', (req: Request<{}, {}, VideoInputDto>, res: Response<Video
         id: lastVideo ? lastVideo.id + 1 : 1,
         title: req.body.title,
         author: req.body.author,
-        canBeDownloaded: true,
+        canBeDownloaded: false,
         minAgeRestriction: null,
         createdAt: createdDate.toISOString(),
         publicationDate: publicationDate.toISOString(),
