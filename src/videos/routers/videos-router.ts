@@ -28,7 +28,7 @@ videosRouter.get('/:id', (req: Request<{ id: string }>, res: Response<Video>) =>
 })
 
 videosRouter.post('/', (req: Request<{}, {}, VideoInputDto>, res: Response<Video | {
-    errorMessages: FieldError[]
+    errorsMessages: FieldError[]
 }>) => {
     const errors = validateVideoInputDto(req.body)
     if (errors.length > 0) {
@@ -38,14 +38,18 @@ videosRouter.post('/', (req: Request<{}, {}, VideoInputDto>, res: Response<Video
 
     const lastVideo = db.videos[db.videos.length - 1];
 
+    const createdDate = new Date();
+    const publicationDate = new Date(createdDate);
+    publicationDate.setDate(publicationDate.getDate() + 1);
+
     const newVideo: Video = {
         id: lastVideo ? lastVideo.id + 1 : 1,
         title: req.body.title,
         author: req.body.author,
         canBeDownloaded: true,
         minAgeRestriction: null,
-        createdAt: new Date().toISOString(),
-        publicationDate: new Date().toISOString(),
+        createdAt: createdDate.toISOString(),
+        publicationDate: publicationDate.toISOString(),
         availableResolutions: req.body.availableResolutions
     }
 

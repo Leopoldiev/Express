@@ -1,6 +1,6 @@
 import {FieldError} from "../types/field-error";
 
-export const CreateErrorMessage = (errors: FieldError[]):{errorMessages:FieldError[]}  => {
-    return {errorMessages:errors}
+export const CreateErrorMessage = (errors: FieldError[]):{errorsMessages:FieldError[]}  => {
+    return {errorsMessages:errors}
 
 }
