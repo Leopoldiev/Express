@@ -66,13 +66,14 @@ videosRouter.put('/:id', (req: Request<{ id: string }, {}, VideoUpdateDto>, res:
     if (req.params.id) {
         const videoIndex = db.videos.findIndex((video) => video.id === Number(req.params.id))
         if (videoIndex !== -1) {
+            const oldVideo = db.videos[videoIndex]
             const updatedVideo: Video = {
                 id: Number(req.params.id),
                 title: req.body.title,
                 author: req.body.author,
                 canBeDownloaded: req.body.canBeDownloaded || false,
                 minAgeRestriction: req.body.minAgeRestriction || null,
-                createdAt: req.body.publicationDate,
+                createdAt: oldVideo.createdAt,
                 publicationDate: req.body.publicationDate,
                 availableResolutions: req.body.availableResolutions
             }
