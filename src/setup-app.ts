@@ -5,8 +5,8 @@ import {testingVideosRouter} from "./videos/routers/testing-videos-router";
 export const setupApp = (app:Express) => {
     app.use(express.json())
 
-    app.use('/api/testing',testingVideosRouter)
-    app.use('/api/videos',videosRouter)
+    app.use('/testing',testingVideosRouter)
+    app.use('/videos',videosRouter)
 
     return app
 }
