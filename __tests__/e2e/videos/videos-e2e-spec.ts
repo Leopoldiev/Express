@@ -34,7 +34,7 @@ describe('Videos API', () => {
     })
 
     it('Should not return unexisting video from DB by id; GET /videos/{id}', async () => {
-        const videoResponse = await request(app).post('/videos').send(correctTestVideoData).expect(HTTP_STATUSES.CREATED_201);
+        await request(app).post('/videos').send(correctTestVideoData).expect(HTTP_STATUSES.CREATED_201);
       await request(app).get(`/videos/${777}`).expect(HTTP_STATUSES.NOT_FOUND_404);
     })
 
